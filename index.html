@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>ملف ماهر الشخصي</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            transition: background-color 0.5s; /* حركة ناعمة عند تغيير اللون */
+        }
+        h1 { color: #00d2ff; }
+        h2 { color: #ffcc00; }
+        a, button {
+            background-color: #00d2ff;
+            color: #000000;
+            padding: 12px 24px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer; /* يحول شكل الماوس ليد عند الوقوف على الزر */
+        }
+        button {
+            background-color: #ffcc00; /* لون ذهبي لزر التفاعل */
+            margin-right: 10px;
+        }
+        #message-box {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #00ff88;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>ماهر - مبرمج المستقبل</h1>
+    <p>شاب طموح أتعلم البرمجة واللغة الألمانية لبناء مستقبلي.</p>
+
+    <h2>خطتي للنجاح:</h2>
+    <ul>
+        <li>إتقان اللغة الألمانية (مستوى B1)</li>
+        <li>تعلم تطوير التطبيقات والبرمجيات</li>
+        <li>الحصول على عقد Ausbildung في ألمانيا</li>
+    </ul>
+
+    <h2>أدواتي وانطلاقتي:</h2>
+    <a href="https://github.com" target="_blank">زيارة منصة المبرمجين GitHub</a>
+    
+    <!-- زر التفاعل الجديد -->
+    <button onclick="startJourney()">اضغط لتفعيل وضع الانطلاق!</button>
+
+    <!-- مكان فارغ ستملؤه الجافاسكريبت بالنص عند الضغط على الزر -->
+    <p id="message-box"></p>
+
+    <script>
+        function startJourney() {
+            // 1. تغيير لون خلفية الصفحة
+            document.body.style.backgroundColor = "#0a192f";
+            
+            // 2. إظهار رسالة داخل الصفحة
+            document.getElementById("message-box").innerText = "تم تفعيل وضع النجاح يا ماهر! الاستعداد لدورة 1/1 وبناء المستقبل بدأ الآن 🚀";
+            
+            // 3. إظهار تنبيه منبثق (Alert)
+            alert("أهلاً بك في عالم البرمجة الحقيقية يا بطل!");
+        }
+    </script>
+
+</body>
+</html>

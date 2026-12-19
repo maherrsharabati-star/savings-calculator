@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>حاسبة الثروة الذكية - النسخة 3.0</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            max-width: 550px;
+            margin: auto;
+        }
+        .card {
+            background-color: #1e1e1e;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        h1 { color: #00d2ff; text-align: center; font-size: 24px; }
+        label { display: block; margin-top: 15px; color: #cccccc; font-size: 14px; }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #333;
+            background-color: #2c2c2c;
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            background-color: #00ff88;
+            color: #000000;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #0a192f;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #ffcc00;
+            display: none;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            display: none; /* مخفي حتى يضغط المستخدم على الحساب */
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #00d2ff;
+            color: #000000;
+        }
+        tr:nth-child(even) {
+            background-color: #262626;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>حاسبة نمو الثروة 3.0 📈</h1>
+        
+        <label>اختر العملة:</label>
+        <select id="currency">
+            <option value="€">يورو (€)</option>
+            <option value="₪">شيكل (₪)</option>
+            <option value="$">دولار ($)</option>
+        </select>
+
+        <label>الراتب الشهري الكامل:</label>
+        <input type="number" id="salary" placeholder="مثال: 1050">
+
+        <label>نسبة الادخار الشهرية (%):</label>
+        <input type="number" id="percentage" value="30">
+
+        <label>عدد الأشهر:</label>
+        <input type="number" id="months" placeholder="مثال: 12">
+
+        <button onclick="generatePlan()">اعرض خطتي والجدول الشهري</button>
+
+        <div id="result"></div>
+
+        <!-- جدول فارغ ستقوم الحلقة التكرارية بملئه تلقائياً -->
+        <table id="planTable">
+            <thead>
+                <tr>
+                    <th>الشهر</th>
+                    <th>الادخار الشهري</th>
+                    <th>الرصيد التراكمي</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+
+    <script>
+        function generatePlan() {
+            let currency = document.getElementById("currency").value;
+            let salary = Number(document.getElementById("salary").value);
+            let percent = Number(document.getElementById("percentage").value);
+            let months = Number(document.getElementById("months").value);
+
+            if (salary <= 0 || percent <= 0 || months <= 0) {
+                alert("الرجاء إدخال أرقام صحيحة أكبر من صفر!");
+                return;
+            }
+
+            let monthlySaving = salary * (percent / 100);
+            let totalSaving = monthlySaving * months;
+
+            // إظهار الملخص العلوي
+            let resultBox = document.getElementById("result");
+            resultBox.style.display = "block";
+            resultBox.innerHTML = 
+                "الادخار الشهري: <b>" + monthlySaving.toFixed(1) + " " + currency + "</b><br>" +
+                "الإجمالي بعد " + months + " شهر: <b>" + totalSaving.toFixed(1) + " " + currency + "</b>";
+
+            // تجهيز الجدول وتنظيف أي بيانات قديمة
+            let table = document.getElementById("planTable");
+            let tableBody = document.getElementById("tableBody");
+            tableBody.innerHTML = ""; 
+            table.style.display = "table";
+
+            let currentBalance = 0; // الرصيد يبدأ من صفر
+
+            // الحلقة التكرارية (تلف من الشهر 1 إلى عدد الأشهر المدخل)
+            for (let i = 1; i <= months; i++) {
+                currentBalance = currentBalance + monthlySaving; // نضيف ادخار الشهر للرصيد
+
+                // إنشاء صف جديد في الجدول لكل شهر
+                let row = "<tr>" +
+                            "<td>الشهر " + i + "</td>" +
+                            "<td>" + monthlySaving.toFixed(1) + " " + currency + "</td>" +
+                            "<td><b>" + currentBalance.toFixed(1) + " " + currency + "</b></td>" +
+                          "</tr>";
+
+                tableBody.innerHTML += row; // إضافة الصف للجدول
+            }
+        }
+    </script>
+
+</body>
+</html>
